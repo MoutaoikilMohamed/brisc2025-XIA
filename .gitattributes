@@ -1,0 +1,6 @@
+# Preserve file bytes: experiment provenance uses SHA256 of source and results.
+* -text
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Matplotlib-generated SVG paths contain intentional trailing spaces.
+results/**/*.svg -whitespace
