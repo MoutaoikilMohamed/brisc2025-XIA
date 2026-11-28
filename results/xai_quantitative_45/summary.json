@@ -1,0 +1,353 @@
+{
+  "test_images": 45,
+  "primary_threshold": 0.4,
+  "preservation": {
+    "classification_logits_identical": true,
+    "segmentation_logits_identical": true,
+    "weights_and_buffers_identical": true,
+    "gradients_identical": true
+  },
+  "enc3_shape": [
+    1,
+    256,
+    16,
+    16
+  ],
+  "compensation_mean_over_images": 0.6047114642465371,
+  "compensation_mean_by_class": {
+    "glioma": 0.6133067526139797,
+    "meningioma": 0.6115186228945487,
+    "pituitary": 0.5893090172310829
+  },
+  "mixed_sign_channels_min": 256,
+  "mixed_sign_channels_max": 256,
+  "normalized_map_mae_mean": 0.09124198193975105,
+  "raw_map_mae_mean": 0.0060418371436467295,
+  "primary_outcomes": {
+    "hires_better": 22,
+    "hires_worse": 14,
+    "tie": 9
+  },
+  "summary": [
+    {
+      "label": "ALL",
+      "method": "gradcam",
+      "threshold": 0.2,
+      "n": 45,
+      "dice_mean": 0.10932004506432814,
+      "dice_std": 0.16295124570040714,
+      "iou_mean": 0.06674316560931581,
+      "iou_std": 0.10625126335152903
+    },
+    {
+      "label": "ALL",
+      "method": "gradcam",
+      "threshold": 0.4,
+      "n": 45,
+      "dice_mean": 0.15379627470922705,
+      "dice_std": 0.21613373809623151,
+      "iou_mean": 0.10022182397523048,
+      "iou_std": 0.1484145785416528
+    },
+    {
+      "label": "ALL",
+      "method": "gradcam",
+      "threshold": 0.6,
+      "n": 45,
+      "dice_mean": 0.13783642571678356,
+      "dice_std": 0.19641721700545137,
+      "iou_mean": 0.0874787655510442,
+      "iou_std": 0.13109337716373792
+    },
+    {
+      "label": "ALL",
+      "method": "gradcam",
+      "threshold": 0.8,
+      "n": 45,
+      "dice_mean": 0.07166560209521247,
+      "dice_std": 0.1532580381642177,
+      "iou_mean": 0.04609386426609474,
+      "iou_std": 0.11592648197751212
+    },
+    {
+      "label": "ALL",
+      "method": "hirescam",
+      "threshold": 0.2,
+      "n": 45,
+      "dice_mean": 0.2212985862377808,
+      "dice_std": 0.2675628586276386,
+      "iou_mean": 0.15476957371747935,
+      "iou_std": 0.20824064519526939
+    },
+    {
+      "label": "ALL",
+      "method": "hirescam",
+      "threshold": 0.4,
+      "n": 45,
+      "dice_mean": 0.2255267978524657,
+      "dice_std": 0.24171985003592755,
+      "iou_mean": 0.15055366694911962,
+      "iou_std": 0.17753974082192633
+    },
+    {
+      "label": "ALL",
+      "method": "hirescam",
+      "threshold": 0.6,
+      "n": 45,
+      "dice_mean": 0.13709505432537267,
+      "dice_std": 0.16701825186814684,
+      "iou_mean": 0.08332189871038981,
+      "iou_std": 0.11190659249719924
+    },
+    {
+      "label": "ALL",
+      "method": "hirescam",
+      "threshold": 0.8,
+      "n": 45,
+      "dice_mean": 0.048779908344521686,
+      "dice_std": 0.08544806752622502,
+      "iou_mean": 0.027213503910114456,
+      "iou_std": 0.05183202887021372
+    },
+    {
+      "label": "glioma",
+      "method": "gradcam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.07683604858138196,
+      "dice_std": 0.11630132896903005,
+      "iou_mean": 0.044011889630204144,
+      "iou_std": 0.07214366459444661
+    },
+    {
+      "label": "glioma",
+      "method": "gradcam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.10007254786480173,
+      "dice_std": 0.15763550915075047,
+      "iou_mean": 0.060489663237033066,
+      "iou_std": 0.1012255884899476
+    },
+    {
+      "label": "glioma",
+      "method": "gradcam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.11837706223415347,
+      "dice_std": 0.22547150603469843,
+      "iou_mean": 0.08056284074558381,
+      "iou_std": 0.1580446548698535
+    },
+    {
+      "label": "glioma",
+      "method": "gradcam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.10247594293624229,
+      "dice_std": 0.24661860611919098,
+      "iou_mean": 0.07733569817882689,
+      "iou_std": 0.19268335965453062
+    },
+    {
+      "label": "glioma",
+      "method": "hirescam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.19107663952292692,
+      "dice_std": 0.23257967080701622,
+      "iou_mean": 0.12567789310181446,
+      "iou_std": 0.1682459617472298
+    },
+    {
+      "label": "glioma",
+      "method": "hirescam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.24711316410038453,
+      "dice_std": 0.27685036309877975,
+      "iou_mean": 0.17144745806118836,
+      "iou_std": 0.20832807359306513
+    },
+    {
+      "label": "glioma",
+      "method": "hirescam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.1796768593637396,
+      "dice_std": 0.22100895509292717,
+      "iou_mean": 0.11630999402945476,
+      "iou_std": 0.15640915879863795
+    },
+    {
+      "label": "glioma",
+      "method": "hirescam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.07772048382306336,
+      "dice_std": 0.13151111876690508,
+      "iou_mean": 0.04562047618815417,
+      "iou_std": 0.08138772240825742
+    },
+    {
+      "label": "meningioma",
+      "method": "gradcam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.2461388009762853,
+      "dice_std": 0.19158452393923367,
+      "iou_mean": 0.15362842839788945,
+      "iou_std": 0.13085941083205718
+    },
+    {
+      "label": "meningioma",
+      "method": "gradcam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.3613162762628794,
+      "dice_std": 0.21769248764829016,
+      "iou_mean": 0.24017580868865837,
+      "iou_std": 0.15981634777043285
+    },
+    {
+      "label": "meningioma",
+      "method": "gradcam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.29513221491619723,
+      "dice_std": 0.1521257778007233,
+      "iou_mean": 0.18187345590754875,
+      "iou_std": 0.10600081685846181
+    },
+    {
+      "label": "meningioma",
+      "method": "gradcam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.11252086334939516,
+      "dice_std": 0.06848723508216459,
+      "iou_mean": 0.06094589461945734,
+      "iou_std": 0.039386633783366334
+    },
+    {
+      "label": "meningioma",
+      "method": "hirescam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.40207213062793223,
+      "dice_std": 0.31299386844185767,
+      "iou_mean": 0.2980113684612394,
+      "iou_std": 0.25660073229995467
+    },
+    {
+      "label": "meningioma",
+      "method": "hirescam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.3239041353756974,
+      "dice_std": 0.23751116791594085,
+      "iou_mean": 0.21658770875336225,
+      "iou_std": 0.1780932338964239
+    },
+    {
+      "label": "meningioma",
+      "method": "hirescam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.1654745409941501,
+      "dice_std": 0.1335439133743208,
+      "iou_mean": 0.09589788158930025,
+      "iou_std": 0.08412229783279766
+    },
+    {
+      "label": "meningioma",
+      "method": "hirescam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.050946108282140606,
+      "dice_std": 0.0494523736038169,
+      "iou_mean": 0.026790801362419483,
+      "iou_std": 0.027549712750880376
+    },
+    {
+      "label": "pituitary",
+      "method": "gradcam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.0049852856353172,
+      "dice_std": 0.019278239997099267,
+      "iou_mean": 0.0025891787998538617,
+      "iou_std": 0.01001300108293223
+    },
+    {
+      "label": "pituitary",
+      "method": "gradcam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.0,
+      "dice_std": 0.0,
+      "iou_mean": 0.0,
+      "iou_std": 0.0
+    },
+    {
+      "label": "pituitary",
+      "method": "gradcam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.0,
+      "dice_std": 0.0,
+      "iou_mean": 0.0,
+      "iou_std": 0.0
+    },
+    {
+      "label": "pituitary",
+      "method": "gradcam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.0,
+      "dice_std": 0.0,
+      "iou_mean": 0.0,
+      "iou_std": 0.0
+    },
+    {
+      "label": "pituitary",
+      "method": "hirescam",
+      "threshold": 0.2,
+      "n": 15,
+      "dice_mean": 0.07074698856248313,
+      "dice_std": 0.11252396472408051,
+      "iou_mean": 0.040619459589384184,
+      "iou_std": 0.07269926914282228
+    },
+    {
+      "label": "pituitary",
+      "method": "hirescam",
+      "threshold": 0.4,
+      "n": 15,
+      "dice_mean": 0.10556309408131526,
+      "dice_std": 0.15584228567839023,
+      "iou_mean": 0.06362583403280825,
+      "iou_std": 0.10349065328468879
+    },
+    {
+      "label": "pituitary",
+      "method": "hirescam",
+      "threshold": 0.6,
+      "n": 15,
+      "dice_mean": 0.06613376261822826,
+      "dice_std": 0.11309525034673486,
+      "iou_mean": 0.037757820512414456,
+      "iou_std": 0.06525419048680603
+    },
+    {
+      "label": "pituitary",
+      "method": "hirescam",
+      "threshold": 0.8,
+      "n": 15,
+      "dice_mean": 0.017673132928361094,
+      "dice_std": 0.03559916131979522,
+      "iou_mean": 0.009229234179769707,
+      "iou_std": 0.018729072405813722
+    }
+  ]
+}

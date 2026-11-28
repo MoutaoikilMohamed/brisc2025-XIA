@@ -1,0 +1,962 @@
+{
+  "seed": 42,
+  "threads": 2,
+  "layer": "enc3",
+  "images_per_class_per_split": 15,
+  "selection": "Lowest SHA256(seed:filename) ranks within each class; no prediction/CAM filtering.",
+  "validation": "Validation half of val_cal from development_splits(seed=42); calibration half excluded.",
+  "calibration_images_excluded": 633,
+  "threshold_candidates": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "primary_threshold_rule": "Maximum validation mean Dice pooled equally across classes and both methods; ties choose lower threshold. Same threshold for both methods; all candidates retained on test.",
+  "target": "Ground-truth tumor class logit for both methods, including misclassified images.",
+  "preprocessing": "Original grayscale x3, bilinear resize 256x256, ImageNet normalization.",
+  "reference": "Supplied mask, nearest resize 256x256, grayscale >127.5. No morphology.",
+  "cam": "Unmodified grad-cam 1.5.5, native ReLU/resize/per-image normalization; no smoothing. Binary CAM >= threshold.",
+  "metrics": "Per-image XAI Dice/IoU; macro means over images. No segmentation decoder scores.",
+  "checkpoint_sha256": "4260aca0d2f371c54c681328469a9a8e3a768439e622c677f9cd02b5b55ed4bd",
+  "manifest_sha256": "8e98fa7fad2b045e01433d8862170e37f07486884be22603a0e7580bcecdd9dd",
+  "source_sha256": {
+    "brisc_mri\\model.py": "a95bfe08691cb5c07e7baf0c40a8a6e0c4a24933d51d0fe6b89ab34f51faa8a9",
+    "brisc_mri\\data.py": "d87a334929396511dcccd8fe21fc7a84063b32ba938ef63a72f1e5c72bf925f9",
+    "brisc_mri\\xai\\cams.py": "2bb498438c70d10d681174463c7b54aa354041201b74665d74f240363863891b",
+    "brisc_mri\\xai\\loading.py": "86ef0585b01c45ae6dbddc87b4a2d01c418443f2d4f0d998953e2ffec801b2d2",
+    "brisc_mri\\xai\\metrics.py": "f58d1d09394ea0ccdcd4228bb51d1eb87966f69c547dccf4aba3a13e22abc070",
+    "brisc_mri\\xai\\evaluate.py": "fbc4a56a296e10621446393364fd2624282d19e2df0714908deb5c06f0430fc3"
+  },
+  "versions": {
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "grad-cam": "1.5.5",
+    "numpy": "2.4.6",
+    "pandas": "2.3.1",
+    "Pillow": "12.1.0",
+    "scikit-learn": "1.9.0"
+  },
+  "limitations": [
+    "Small image-level cohort; pHash groups are not verified patients.",
+    "Validation was historically available for model selection; this is not new external validation.",
+    "Tumor-mask overlap does not establish explanation faithfulness or clinical utility.",
+    "Earlier four-image pilot existed; this cohort is selected independently of its CAM scores."
+  ],
+  "checkpoint": "models/brisc2025_bundle.joblib",
+  "primary_threshold": 0.4,
+  "compensation_analysis": {
+    "primary_threshold_unchanged": 0.4,
+    "C_image": "Arithmetic mean of C_k over active channels, from archived signed gradients.",
+    "high_C_image": "Upper quartile of mean C; exploratory descriptive rule, not tuned to Dice.",
+    "high_C_channel": "C_k >= 0.8, fixed before channel contribution inspection.",
+    "bootstrap": "20,000 whole-pHash-group draws with replacement; average ranks recomputed for Spearman; percentile 95% CI; seed 42.",
+    "inference": "No naive image-independent or channel-independent p-values. Bootstrap assumes groups independent.",
+    "sensitivity": "Equal-weight pHash-group means, leave-one-group-out, and descriptive class-specific coefficients.",
+    "script_sha256": "c1b40fc5808e88080f084d52e0aac0b7fee0c1e91d35393bce155d2d4e35b94d",
+    "scipy": "1.16.3",
+    "reporting_note": "Count column named n_observations to distinguish 45 MRI rows from 33 aggregated group means; correlation estimates/draws unchanged."
+  },
+  "selected_samples": [
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00769_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1267",
+      "image_sha256": "7c3df8a98ef51f9afa4bcad4d8bb7b9830f9e982207f0b7c2d2001ca2bd10cb0",
+      "mask_sha256": "891a9099fb03a038444ecdb16584d99b1cbdece61925171c56f983f335ff2c0e",
+      "reference_pixels": 1139
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00202_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "925",
+      "image_sha256": "6384ad4c5b46750bf5c869d97b4e73fa1f2a5cf79ace95de7fea1e427269e68c",
+      "mask_sha256": "3dafea3f2c5f482b8125a98ff5717cdceaeae40cb7ff39b4957814f601bb3a72",
+      "reference_pixels": 2067
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00542_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1117",
+      "image_sha256": "1ae07beac9ffff485a8d22e9609e16e8d4ccceaf5183003875cdab4ca609dd2a",
+      "mask_sha256": "0c44dc9adef6a3ab578194ab586f8dc619773a93907b55ba3ae30e2cca42c150",
+      "reference_pixels": 592
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00014_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "148",
+      "image_sha256": "945b62e6bde83c9487d13299a3efab643303204f074cb69a8f496a7cbff46bbe",
+      "mask_sha256": "34a16ddffe33947c0062be6d7e926550bed711bc8c19880b96f159fd346cbed6",
+      "reference_pixels": 2719
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00878_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "1330",
+      "image_sha256": "ec3c2b7662ca5ea01ed863964712d3ce1ce1152e01c0868d4fdd92589f7df36c",
+      "mask_sha256": "99683480e56743f6f442fa2dfc9e8ba4fb5f3f2d5dac0b6a66f518802f0f04e3",
+      "reference_pixels": 2754
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00107_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "92",
+      "image_sha256": "3d0254bee619c6676a2cb89a53e458123e6a40bdc1f5f51179b3240d6fa73581",
+      "mask_sha256": "4e45a5d041cf14a856cbba2e789c566ef2f15dd144b0dc30bf93b6135ba8fa37",
+      "reference_pixels": 2636
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00678_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1203",
+      "image_sha256": "0962be3499ab3e6658facade679ec1aab5565260dce9c9b5e600b52b64577afd",
+      "mask_sha256": "36df5c33d19c25fc64ec541b1704bbcec1f32fb4f0a7f1a33937be43cbe8aed1",
+      "reference_pixels": 1487
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00533_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1113",
+      "image_sha256": "64e58f14f328c06595cfb61178b9af3f401192b4c2dd230d768711b4ea302191",
+      "mask_sha256": "97cf5cd3e5a74fd8c4ca12088063b574c5f69f17498eb60b19666790f8524697",
+      "reference_pixels": 1381
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00285_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "961",
+      "image_sha256": "a3f61b7298bbd6c7644d84e1542a55a12f03cd37b74a55c12314cc4ff4465882",
+      "mask_sha256": "6762bee1def2f96a93f81912463559320307adddfc15fc416b716c82dae6a1a8",
+      "reference_pixels": 642
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00169_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "148",
+      "image_sha256": "00ec18489c236cd41b1ad33c09ee73b530b916c2d03bce0c901a415fc75070d2",
+      "mask_sha256": "34f38527ba3d941fd4669a73c27c88570d13705e10f1386bfd83bd5daee8546c",
+      "reference_pixels": 3030
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00060_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "53",
+      "image_sha256": "8d7a6cd3978b725673255e56e1a7a7e8aa2048640420e9429e67a52becbd8e7d",
+      "mask_sha256": "a5cb072f33a509a5a41a8eb49c08d3db0170d63476367b2aff67f7ccc659514e",
+      "reference_pixels": 733
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00690_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1214",
+      "image_sha256": "ddec9f38857d04a82be39f61a91eba32d99e1c3b9081787158673dd0b03dfa80",
+      "mask_sha256": "72e03badb994a4cb6cafae0b08f58595800d633b3c1c9c23c9694b6b004fe981",
+      "reference_pixels": 894
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00831_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "1306",
+      "image_sha256": "6654e7230d913bb300124594c2373b0267cd274e1ce56a0466dbf9a40d9efa46",
+      "mask_sha256": "e92c6016c78058df05a17deae604d31dd0d9694d94d45038a726dcc9aa6776ff",
+      "reference_pixels": 468
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00740_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1250",
+      "image_sha256": "96bf92fdb9d4fabd1c5a4a68843b5d733d751910730c99ab72889d4e5fafd135",
+      "mask_sha256": "e327967ff95b69e379ab81ab093cde4ae43bb68e10d53f978143362d3ba543f1",
+      "reference_pixels": 1402
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_00398_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1023",
+      "image_sha256": "a2d02c26384bc3481f47aeff777a9003bf7a7cc242a30d326cf4a5717f6e597c",
+      "mask_sha256": "c159e927681f89cb048bd57755bd6c95d533571e00a40206b44c9b061ec80d1b",
+      "reference_pixels": 171
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_01873_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1793",
+      "image_sha256": "0d4d561fc6d794c4c6eca2f198f746afe51a361b6fbc90c193abf84221fc60a4",
+      "mask_sha256": "ec87262e64595c853683e232454a8eaff0831008b2a875952c9e3863042d2872",
+      "reference_pixels": 343
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02242_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "2014",
+      "image_sha256": "1d5709ad9190b07ffb337246963c18fdc355f6d4a964d51825aabf474cd7ec82",
+      "mask_sha256": "0070bd61ec6dc1721a86c9f35e4c311d79eed82124e5991bf4c0f771b619be6b",
+      "reference_pixels": 2325
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02153_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1957",
+      "image_sha256": "40349e9541f6b95649e175df366fc44535746ddc91fce441f9c76bd97cde9cce",
+      "mask_sha256": "67eec6654e1e9e0131b36fcdfa56d22dbd693947b9d73f4842ffa2f1a6f99ebd",
+      "reference_pixels": 3581
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00381_me_ax_t1.jpg",
+      "label": "meningioma",
+      "plane": "ax",
+      "similarity_group": "313",
+      "image_sha256": "4b819b2901adddfa20ab471258e64bc542b7a3f18ec4e1fac51e7a5696894127",
+      "mask_sha256": "8779b0c4d35b642814954f7cfda45a990dc061aea67e6ad2ad76ecb45a26ff1d",
+      "reference_pixels": 1310
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_01447_me_ax_t1.jpg",
+      "label": "meningioma",
+      "plane": "ax",
+      "similarity_group": "1570",
+      "image_sha256": "8eba034711d5cd45561a26f8906feafa28e83f4cd5d056ccc69e5336b7ec18dd",
+      "mask_sha256": "769d4d4cb8510d7cd4f839a850d45ca32f86eacbb15d6c2cd142cc73b37be726",
+      "reference_pixels": 127
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02464_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1438",
+      "image_sha256": "7e80f63a4dcd3ddecdd85159c7e49946b2b697990494c35d1b01880877ae1876",
+      "mask_sha256": "8e236b940fe6bcef6f5de5f193cd97df0d961ecdb74ea093cd3c7bc2ee736a72",
+      "reference_pixels": 634
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00553_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "464",
+      "image_sha256": "385cfee196ebf948fd1f5e09c518276785e35b2cc3cc8eca8086fa1dcb59a88d",
+      "mask_sha256": "700be93fbbf286105e5ffabd68298fb74e9c0244824c42239a3b1d356c8cfce3",
+      "reference_pixels": 1194
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_01994_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1867",
+      "image_sha256": "fcafbf9c8eb652d8181ab368ca7c4dde56c6a13db0e7484e5d62b040382d1ae5",
+      "mask_sha256": "33818e919bf409e0d401d371666042f2668d872fa59b0da29b15aae1f2ff364a",
+      "reference_pixels": 1623
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00560_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "471",
+      "image_sha256": "ea3670920245f00237d3c32fbe40fa421ffa7a2b236bc3fc51c92e04b894ce33",
+      "mask_sha256": "cf97da5cd26979933d6f7ecd90911c5c862a0fcbcbc41154b4ec8f0f44a4e8f5",
+      "reference_pixels": 1814
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02187_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1976",
+      "image_sha256": "96ce5b2756df90d30963a0b3fe491274d477be2307253a4ac8c9cffb5f95c2f7",
+      "mask_sha256": "491ee080c76219ee797cc8c1a31f7c9fa3131c9d64ca2ed25547573352cd862c",
+      "reference_pixels": 1143
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02474_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "471",
+      "image_sha256": "5e510a88f5471cea9be2e6ad5773e6d66784d0896a2b0fe40b550311fdb3202c",
+      "mask_sha256": "ee5727cf8168180392982e67876183262922d92e254e7196648398c9dc3ca74c",
+      "reference_pixels": 1910
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02368_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "148",
+      "image_sha256": "8889ecfb71b4bdbbc96afdd20f3ecb3ee411f75f48fec93600e4928cecd0aef1",
+      "mask_sha256": "97dfa3b2044167b58ad435e9417cc6b8ec862f954a2f779084391bf99e9b2d88",
+      "reference_pixels": 2541
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_01236_me_ax_t1.jpg",
+      "label": "meningioma",
+      "plane": "ax",
+      "similarity_group": "1497",
+      "image_sha256": "56c15ecccd01ef1b028ee16f2ad81f66b7a300072266cb60c8d4ea2af4bb42c2",
+      "mask_sha256": "6c4de545b1a1b9d50ca22cda291aefbc04e9cb9b850f33042920f940f165761f",
+      "reference_pixels": 1962
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_01692_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1681",
+      "image_sha256": "9245b1f26519e3644e028e9e1b0841ffdb2352037d7fc64750cb9746f6a78b3b",
+      "mask_sha256": "74e95d12ec04dbb246b607f8b0b1926d6e3feb9c0e565b5ded9a1e5f52e99010",
+      "reference_pixels": 1228
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_02068_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1905",
+      "image_sha256": "a73af8f30b53a89992b95e2e20273202d9934a04266f5484097169d23455edb4",
+      "mask_sha256": "5d9edbb237a961ac95a753260175125cca4a7f3ee3f8272652abe19c26ca37bf",
+      "reference_pixels": 1516
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_03850_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "668",
+      "image_sha256": "155b204e07d34bad5b7250644ef9f3c80d1d47d62653c117c78929aa0b02b443",
+      "mask_sha256": "2993e082da816c7a2d55af8df088b3cfc9af793518f07db5be415e12831992f1",
+      "reference_pixels": 420
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_04368_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "3447",
+      "image_sha256": "b07040fcda8d8834793e632594237c4fe8ad01dca02acd27d87fa9a9e5c08b9b",
+      "mask_sha256": "c62d8ea10210c97a054c639f833bd25e8d52f7b391a9aa276168afbdd6eab3a9",
+      "reference_pixels": 700
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_04032_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "3273",
+      "image_sha256": "62a78b702593ff7e379675b20afe6e79366db5ee72244976e51d21b58ca5e469",
+      "mask_sha256": "70648910e889ebd1bf6f0e56550eb76e4015a5239b2a567bc0ef73dfbc7b239f",
+      "reference_pixels": 818
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_04931_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "833",
+      "image_sha256": "e3826075935d0a6f81ec4d028adbe8c2720b969e49588fbd70e7434399208b2c",
+      "mask_sha256": "52da8423f3f3cda0e74a488ac35954d5e5a11b6702a815ce7d25d251a2e54b71",
+      "reference_pixels": 232
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00807_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "688",
+      "image_sha256": "7a1d26f1a074c0d92c714111b7e5dcf0450ad67c391c70c687f5c1a94159b1f7",
+      "mask_sha256": "d25ac7349c7e6902628b8e0d873c4fc42e90550c7e00b228d359a505d55f59c7",
+      "reference_pixels": 566
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00742_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "632",
+      "image_sha256": "9551993deef67b63c1636ff187a8da8a4f54647d1375d47eac39d8130b4b8a84",
+      "mask_sha256": "c7d009b1e435f8b994ca1abe56b7fefd762134837a07fe2f338169e85d2b14eb",
+      "reference_pixels": 404
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_04441_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "780",
+      "image_sha256": "a8d143d9f0c6eba55fe2d91eed2d44404d5739bd83d76bc6b27f16dcd6da741d",
+      "mask_sha256": "b723e4d89af288a04c719ee1f03b4c52c633d1ede596820045814de383ed00f8",
+      "reference_pixels": 817
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00842_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "722",
+      "image_sha256": "9e1dbcf2567c5181e28ffe1a0adbb2de7af2094fd9158bb0f26fa0c3090cc746",
+      "mask_sha256": "58d82daf0abdf92b341d31f7a45a2ebb33ac0b44c0212335de7f20fa816295fe",
+      "reference_pixels": 441
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_03911_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "632",
+      "image_sha256": "438defb4c047bb4d1a4029e0a1d06c1d81c587f6f2c170dc6d3037d3ddd54640",
+      "mask_sha256": "c9ca6974d17a85bbcf3171730ab58325917703d57fe4bbba2be5cf9b51375996",
+      "reference_pixels": 281
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_03707_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "3114",
+      "image_sha256": "d18e158bc00f01d81fc4c7adbac7d4cedae5eb0090d49a0f839c251adea724b4",
+      "mask_sha256": "5ff75327bfec9ba7bc2d10c5233f95031983d05d3400d542586c74bd4d66c9bf",
+      "reference_pixels": 313
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00736_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "627",
+      "image_sha256": "c7f155a4f3f04426e01b877307813b5f288b536fedf2dd7f6621ea223e230943",
+      "mask_sha256": "effc221b43e1948362165b9326dd62138201628f7fc3a8614bd13e272016ab86",
+      "reference_pixels": 402
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_04670_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "3509",
+      "image_sha256": "e80f43f4f1febc8a8031b42cfaf228b1764355e42d0512505b8929ebf432dd60",
+      "mask_sha256": "dee3384fff717411d0927417204f2bcb1ee8a6e20dbf892e5576b4879f5083c9",
+      "reference_pixels": 715
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_train_03832_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "649",
+      "image_sha256": "22b0c494ccada3a509b48cf1213f75e0b3dcb1aa488d7131db8df8a03271c233",
+      "mask_sha256": "9f5f8d6ad860d7daa69cdc52e073c9cf1fcf9cac60ceb0bd39f62885103430c4",
+      "reference_pixels": 614
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00879_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "759",
+      "image_sha256": "cc03d70102356ab5a11e97556d717aa8ff3e103a8cf38f2a5709a75e1a887af4",
+      "mask_sha256": "d6b3426d9575eede1342c9c15e8ae4376131cd35278ce5b5b430d513de93eeb9",
+      "reference_pixels": 369
+    },
+    {
+      "split": "validation",
+      "filename": "brisc2025_test_00728_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "53",
+      "image_sha256": "3f3d571c976b7767d1ee6f9b2992f6d7475c4307225491821501b18cd15bfabf",
+      "mask_sha256": "d2e6bcce65039c517d0f3d1214839a92aca7e1d225aba403658ff92a1fdc51af",
+      "reference_pixels": 228
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00080_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "59",
+      "image_sha256": "8eb1ff1c0da0eec3cea9f28d274a099689c772eafe8cd586b4016fc844afb06a",
+      "mask_sha256": "248e76dab672e45f21abbd72d76fc5e202eb6ec56a1204aa3c8988021157b854",
+      "reference_pixels": 2965
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00069_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "38",
+      "image_sha256": "0caa6656a59e4cdc10f7f8154438407597936eee3c18273bd2793089947d58c4",
+      "mask_sha256": "3359d20ac5b31e7711173f3f3bd144ed41a682cd73f1d5e791ef0482fd6b799b",
+      "reference_pixels": 4860
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01068_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "f7d0f51618225578e6ba426a4bc8306e9c500b231876a0760ffee3702a7863da",
+      "mask_sha256": "8bda9024b251df0b15aeda4556da662a444f7eeab8d0cc49f855d315cf919d96",
+      "reference_pixels": 1343
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00043_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "873",
+      "image_sha256": "e31b77a60b2337c5c53ed8fe0866e52109e720384c5ee49ddbfe4a34cba76b49",
+      "mask_sha256": "3c76bb33bacf8933d62c91fb6ce8f6e7b3dee85f4047682ac2ab004b2500a906",
+      "reference_pixels": 569
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00238_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "944",
+      "image_sha256": "2e720657956d80db240f0da30688f065bb9960f8e10de5a0f941396a19de5628",
+      "mask_sha256": "a4100ab47913677007a886f80fc3a016ead3dd589b7be91d50f47ad6ad526ce4",
+      "reference_pixels": 1310
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00171_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "45",
+      "image_sha256": "8baa5a5f3db8045c5780261a61f932cfe7933871b8f62b0df2292fc3cd06d7cf",
+      "mask_sha256": "43a60e1ea6b96b15e786e81c1e92dc582ea367a94406d3825b62804fbeb0fc2f",
+      "reference_pixels": 517
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00184_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "575c7c97705e57ae94d0134ff3cc3259ade68d1d634ef9edd5275b91e753a1a0",
+      "mask_sha256": "ad12fed911b679d880d0633d548febc6d86e997d25f3680f0bc2546b47954760",
+      "reference_pixels": 2607
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00903_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "d57dc7df84f814c0398afaac8db90def0ab370fc2a3bf68f566edfbf489c271c",
+      "mask_sha256": "ac1bb641b4da07e7488655654d38b09bcac53af2becad81a629af79a6d969050",
+      "reference_pixels": 1158
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00524_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "1110",
+      "image_sha256": "22e90c3dbdb61992cf8447bb04857cae0cecbb0b481e172702740cbef6a79b2d",
+      "mask_sha256": "cfb9e4316d6cb8691362f0c483dac845cc2876f045226ad33a1743e75fd818da",
+      "reference_pixels": 480
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00960_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "0bf0963e356bbe5718ae69beef39d6981b349de05f155be153a623ac8893ff85",
+      "mask_sha256": "133425a9a05612c1724d34fb3f1c3da1c892124087163208ae06ba9bcd616c68",
+      "reference_pixels": 763
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00221_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "42",
+      "image_sha256": "116a8096eaffd839cc9443d55b0fe140cce3067a7e7cda3ed6188b3d54fc57fd",
+      "mask_sha256": "3220af9e20647649eb7ffd6ef832cf38a892c16bb95261cf2b95f19241961e90",
+      "reference_pixels": 816
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00819_gl_co_t1.jpg",
+      "label": "glioma",
+      "plane": "co",
+      "similarity_group": "143",
+      "image_sha256": "d04f3d8b96aa6c503d9c975afb14f1c494816876e4a8f227a969ea381165827a",
+      "mask_sha256": "f3f7c641b7b68852f63a643431cee44ce1752b0dfababf376586086b26910d65",
+      "reference_pixels": 461
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00957_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "6f943b0e5d3d780ee4ff763597650d2c04b66ac08fded0efc0034a36e73b8846",
+      "mask_sha256": "93a863f7c3f828c68b06f09064c4c8be155102a17fcaea121a3cde586649c379",
+      "reference_pixels": 343
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_00071_gl_ax_t1.jpg",
+      "label": "glioma",
+      "plane": "ax",
+      "similarity_group": "38",
+      "image_sha256": "dcf7a36f199d984a5e6a217c2a61a562f4da52354b34045a5ff64aa34eebff65",
+      "mask_sha256": "a9e97a81c9d295942d280e98561bc5767572d6e4683685c458650c7e03c6cc10",
+      "reference_pixels": 4772
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00189_gl_sa_t1.jpg",
+      "label": "glioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "e756db2d191359d56303eac05949fc3b0addeacbad1e740bea875633ed688e95",
+      "mask_sha256": "b2245a42b7c18e18e2f5054dd812bc6588d099fe100be7965b255b53d95105db",
+      "reference_pixels": 3032
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01584_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1624",
+      "image_sha256": "aee7025a0efb6ee7c1dbabdfae17a79288e745b66ba19e840368bdd0464bf68c",
+      "mask_sha256": "8b8de15a703ed1c3fc7a6a108115da3fcff9c5c05000a5a49576c809870b538f",
+      "reference_pixels": 1904
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02336_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "2059",
+      "image_sha256": "fcd13413446c18f4014df86eb650ae3d1d734951308df23b580bb21e3ccb1d60",
+      "mask_sha256": "ef57508718b795e42285914e248194a1739c831a6b2e6f30bcfd32bd46f10116",
+      "reference_pixels": 1701
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01508_me_ax_t1.jpg",
+      "label": "meningioma",
+      "plane": "ax",
+      "similarity_group": "1558",
+      "image_sha256": "3b711fbe1525515719e66f3085843213cac0ec0ae954e8da1da2f022efc03e34",
+      "mask_sha256": "cea5bec3ca1321db9dc89494f477a5fe61ccb9270abae6c37a6012cd06e4d2bd",
+      "reference_pixels": 1959
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02469_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "7301405d8487faeb7b2de0d4fa3bfeb990868b71899bfcc298ac688c0e44f2c3",
+      "mask_sha256": "e070d0ca665680a7805630e6844d7c6a155270be578b7581ee5a25f9c7cf900c",
+      "reference_pixels": 2117
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02161_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1960",
+      "image_sha256": "67f1a077a737645858b407a21a36edbdd42c8a51c2023306938f3fb18edfdf05",
+      "mask_sha256": "5010765452b25af0ea05895d5aea9b456261f13adb9fe7d63a6c9b24c2d6bf64",
+      "reference_pixels": 1093
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01641_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1663",
+      "image_sha256": "9aa83dff4a422878908b096eb9ea6840541ba5521f97060aab775de0fe694f9f",
+      "mask_sha256": "bab99caf2e03580cd192d0bce11341fe093c8f99dd937d4bfb9c7723be076dbd",
+      "reference_pixels": 141
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01825_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "349",
+      "image_sha256": "dd5ad1d601bdb1a3b3cd567e069fb58c2cf0d631a79fb710e9baa4909a356ebc",
+      "mask_sha256": "702c360f92ed2cbe507cbced6eb81b60461d3f04b62978a335b4ac8816aca328",
+      "reference_pixels": 1333
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02144_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1951",
+      "image_sha256": "c3757397a21f7fc81b5bb0043b38614338413c0b53ebd3e8894d1ca52ffe64c0",
+      "mask_sha256": "0d724cd1baa7b239c3f21035bc19a237ceb73a145442f49ec0c96ae0fe651190",
+      "reference_pixels": 572
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00504_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "d5a8d6a82251a66b7abaebd939f7d5e6667d335f2258faadbba359a7a5d446bf",
+      "mask_sha256": "2408ef980a5cb4568ddd65eb32e6dacd1088f34764fdac037e5e1c8d930469ff",
+      "reference_pixels": 319
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01778_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1715",
+      "image_sha256": "3e7091ccb68932b0a6238f3c20dc0d50c1b78a3a9458efb5cb5ba9b935fa4d25",
+      "mask_sha256": "fc8c6cf899f88ec82f839860bb7a446b1ddd5f0492339e87cdb33fd1309b83b1",
+      "reference_pixels": 2345
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02134_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "1945",
+      "image_sha256": "dfac12b378aa06e3b1c263312a6d0b4bd8ca0cef382a86a894d5edc158185952",
+      "mask_sha256": "da269abe56a33384e51369e80ee7668b97df82ed3e760d9364b3c85f08ff525a",
+      "reference_pixels": 1864
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00303_me_ax_t1.jpg",
+      "label": "meningioma",
+      "plane": "ax",
+      "similarity_group": "256",
+      "image_sha256": "51052c8439701c2832aaa26111104f4f7e03c0c99641205ee29cea957bf44a35",
+      "mask_sha256": "b88f39a2dfbe94032f5211563043b80102c1359314908aa0b232b248488f2a62",
+      "reference_pixels": 1457
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01780_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1740",
+      "image_sha256": "6945d0818591c230af3fe1342ded9ff9e18ffd9823a084faf7eb57661a2d1bf8",
+      "mask_sha256": "eacdb9711f421b63109e8874732b09a421b1fa99dae9444cb8095f8111ba7132",
+      "reference_pixels": 1187
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_01741_me_co_t1.jpg",
+      "label": "meningioma",
+      "plane": "co",
+      "similarity_group": "1716",
+      "image_sha256": "d96f3f8465bc64c8e0d0450a32ebc5247ff1b55013ddd8f8af254fd9f26a8353",
+      "mask_sha256": "e0c726ad30dafc0f1639464ce41cf93c8fc8bb970e6d7b06fd24b07f571ff7c2",
+      "reference_pixels": 2722
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_02417_me_sa_t1.jpg",
+      "label": "meningioma",
+      "plane": "sa",
+      "similarity_group": "103",
+      "image_sha256": "036c770275ee99660fd4d157a86baa843e8ce71848e182e62608ea758cf20637",
+      "mask_sha256": "f7c53d562f2566089b370d7a54dac307fda9535697f642189b5b7daec8b25148",
+      "reference_pixels": 2786
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04582_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "3534",
+      "image_sha256": "81920af4b5738e9cd262af33d4cdea2d30410b7942ec4e550a4d30fd5e2f484c",
+      "mask_sha256": "335d17b473a634814c39560fe4038e587d3bb09791f49578759c0dd4a4cb92bd",
+      "reference_pixels": 646
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04018_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "3264",
+      "image_sha256": "4226cdcacfe5729e7e7643cec5a2131359e75db088a69e4e96fb190a8e37df65",
+      "mask_sha256": "6bd15aacb5eb9db94ef757d6bdf74712a3d5a23b3872358bde07751c86e33866",
+      "reference_pixels": 2031
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00979_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "834",
+      "image_sha256": "6ca7b40a8092ed025b7168fade49fa205485e09f69fbde47ac428dd685598904",
+      "mask_sha256": "f8bca5d620fb47a205fb640debb879d27fe37d520a8e663da5f193d80a8b8f7b",
+      "reference_pixels": 187
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_03918_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "689",
+      "image_sha256": "5aa00eb43b76989355553eb41ad34e4b1cb0cef508e8e6e32678224731df6018",
+      "mask_sha256": "ed4e9e285b9c4c4b691e47d0087792b99d17e874460ba687e28d641052701fe8",
+      "reference_pixels": 590
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_03549_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "3031",
+      "image_sha256": "b4bd72ae00a8a13da50534ebdde32366ab60b69b219515112356ac5a24b1bac1",
+      "mask_sha256": "d27e350344b5d14145f15cd837fde423c7f1fddf24c97e517a2cb44ac4a4263c",
+      "reference_pixels": 772
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04725_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "3503",
+      "image_sha256": "24c3cc1fc9d86e91b1122911e110ee145560ca820abb22eeb4c8754007ec91e8",
+      "mask_sha256": "f72082a5ffcf8be8f7b6554a98d33fcd95425d7cb5d420e92196090887c894ef",
+      "reference_pixels": 544
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04809_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "807",
+      "image_sha256": "fed0dbb8a45355a437b239f4e1a3e6b480b4f91601c6529eb5da1dc6b1e3976c",
+      "mask_sha256": "830dac8558ac9141162ca40fab5cd2a23abc9eeb5d7a5957acb843e5a2af03da",
+      "reference_pixels": 212
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04063_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "103",
+      "image_sha256": "36a29c054877743cdee0765607760598569bc949ad90ecdc90b4969e3212a987",
+      "mask_sha256": "ce4f88727bd2ad94fdc093c64ca5346632a180fffb041da4b97dbb2ba013baf6",
+      "reference_pixels": 505
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_03854_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "3176",
+      "image_sha256": "c77370ad7588f17fb97f0440c4cb6cd44fd348c9e2272ecb1f88f6380f33eb83",
+      "mask_sha256": "a241e68e8f18fc46b3884f14aeeb24dab44eea1fc34e73e89d3b22562f9abdf3",
+      "reference_pixels": 740
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00917_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "793",
+      "image_sha256": "47c7effe2e98d694f7544d7488d1a5ce5280fa43cc5437943faf0c20405af396",
+      "mask_sha256": "1e6908b2e5d2b974f7bbe63a57fc472fd2d7f94b3adbd0a82db2217c5f307f20",
+      "reference_pixels": 491
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_03917_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "689",
+      "image_sha256": "699323cdaed52de139183980d96ddb55e87d6b92495de9b3b8895ad14625f9c9",
+      "mask_sha256": "1491186e39f75c0ca7d03776bd25e10ddb6bcb90da9ba8a1e18e59785be7a432",
+      "reference_pixels": 739
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_03697_pi_ax_t1.jpg",
+      "label": "pituitary",
+      "plane": "ax",
+      "similarity_group": "3108",
+      "image_sha256": "dde390c88546e94830025de02c86127cdd32e546aeef7fab702fa89d36197fb9",
+      "mask_sha256": "8bb50f42f4c2cce5c7f9b516b4083370246d0ed209abb1a479ff577aa9b722a0",
+      "reference_pixels": 646
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00928_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "798",
+      "image_sha256": "f1225c07b5fa9acfcca5ba67a5b7f5dde4a834c42c8b365237a636014a494989",
+      "mask_sha256": "9ca0e5af64f9de06b62f623853967668439a22672672fdec161776757f0ad193",
+      "reference_pixels": 398
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_train_04305_pi_co_t1.jpg",
+      "label": "pituitary",
+      "plane": "co",
+      "similarity_group": "737",
+      "image_sha256": "8a8bf76f5ddc3f8100f8424cf1e3378736e2417d154e91bb48aec0998c495905",
+      "mask_sha256": "ac24cd4c58900b285e56a762003dafd94fbcf8e892c90d263f2e21181f2ecff6",
+      "reference_pixels": 1279
+    },
+    {
+      "split": "test",
+      "filename": "brisc2025_test_00923_pi_sa_t1.jpg",
+      "label": "pituitary",
+      "plane": "sa",
+      "similarity_group": "798",
+      "image_sha256": "e655e5ca585d38c59b22513f6f9c179ddb1bd747d9baf9dd1c1d58d5ec4e4e3e",
+      "mask_sha256": "fd77620a969bd11204497d6e18d05d751136dec380a1ac0c1008201e9c430e06",
+      "reference_pixels": 601
+    }
+  ]
+}

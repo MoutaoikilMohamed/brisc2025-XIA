@@ -1,0 +1,155 @@
+{
+  "note": "Exact copies of selected local artifacts; complete intermediate archives remain local. No CNN retraining or metric recomputation for publication.",
+  "files": [
+    {
+      "source": "reports/xai_quantitative_45/report.md",
+      "published": "results/xai_quantitative_45/report.md",
+      "sha256": "57da5c07d0c4835ee62c78830c2a816e889bea9ef9d3c829802e869a6c72d5e5",
+      "bytes": 7151
+    },
+    {
+      "source": "reports/xai_quantitative_45/summary.json",
+      "published": "results/xai_quantitative_45/summary.json",
+      "sha256": "9fe955904e53a24ea341f42f9a884a5a4222c08197d8e037fe05b9671da60030",
+      "bytes": 9260
+    },
+    {
+      "source": "reports/xai_quantitative_45/summary_by_method_class_threshold.csv",
+      "published": "results/xai_quantitative_45/summary_by_method_class_threshold.csv",
+      "sha256": "73b30edf9c776952eba3cc1a2710f72d45f29c350fb31bc60f1c893ed5acf0c3",
+      "bytes": 3210
+    },
+    {
+      "source": "reports/xai_quantitative_45/validation_scores.csv",
+      "published": "results/xai_quantitative_45/validation_scores.csv",
+      "sha256": "27184f34031c9953635e7acd296455df84c2f517b141259ce0e494080ff93a90",
+      "bytes": 48010
+    },
+    {
+      "source": "reports/xai_quantitative_45/test_scores.csv",
+      "published": "results/xai_quantitative_45/test_scores.csv",
+      "sha256": "89adc2e28fe465b7320a2883b94790da1bb3cc9a122c9222371bd55fe01ceb3b",
+      "bytes": 46292
+    },
+    {
+      "source": "reports/xai_quantitative_45/test_diagnostics.csv",
+      "published": "results/xai_quantitative_45/test_diagnostics.csv",
+      "sha256": "68f7519bc5c0f88925c0afc8ff58d3b1e0497bc7942c6414d678f3b864fbcf3b",
+      "bytes": 12850
+    },
+    {
+      "source": "reports/xai_quantitative_45/paired_results.csv",
+      "published": "results/xai_quantitative_45/paired_results.csv",
+      "sha256": "5206da71b72e8610e811097a8806a8dba5cd93e6116e19b79d7c1316663c5e9e",
+      "bytes": 29232
+    },
+    {
+      "source": "reports/xai_quantitative_45/hirescam_worse_primary.csv",
+      "published": "results/xai_quantitative_45/hirescam_worse_primary.csv",
+      "sha256": "104456354102f689b152396733dbadf1878fed8229edb4ea4843ad019b283889",
+      "bytes": 2881
+    },
+    {
+      "source": "reports/xai_quantitative_45/hirescam_worse_all_thresholds.csv",
+      "published": "results/xai_quantitative_45/hirescam_worse_all_thresholds.csv",
+      "sha256": "4e970091e423f0581878c5e2e3d3695d3bdd9547a03e747c0f57e443f055e1e5",
+      "bytes": 10585
+    },
+    {
+      "source": "reports/xai_quantitative_45/adverse_cases.png",
+      "published": "results/xai_quantitative_45/adverse_cases.png",
+      "sha256": "1847d206b99af9fc8ccce58ea944339732b7981b7eb0fc22c2205a3c9113b2d1",
+      "bytes": 486988
+    },
+    {
+      "source": "reports/xai_quantitative_45/audit.json",
+      "published": "results/xai_quantitative_45/audit.json",
+      "sha256": "d77d334f9416affbe871e6fa94d14afecef9e08f9c8fd0cba92d38381c961339",
+      "bytes": 331
+    },
+    {
+      "source": "reports/xai_gap1_compensation/report.md",
+      "published": "results/xai_gap1_compensation/report.md",
+      "sha256": "2d2e40905ca93b7be3943c5edf355b8fe9073f442bb1bfe866703ebbff32726b",
+      "bytes": 8369
+    },
+    {
+      "source": "reports/xai_gap1_compensation/correlations.csv",
+      "published": "results/xai_gap1_compensation/correlations.csv",
+      "sha256": "0af67b64079552b72ebcc4bc46300c791c78935e80452f8272f7c6f48779a88a",
+      "bytes": 543
+    },
+    {
+      "source": "reports/xai_gap1_compensation/per_image.csv",
+      "published": "results/xai_gap1_compensation/per_image.csv",
+      "sha256": "bf11cf1023eeb6015a0895cb3902166bdc4fff8207a38140ad341fbdea00556d",
+      "bytes": 28774
+    },
+    {
+      "source": "reports/xai_gap1_compensation/per_channel.csv",
+      "published": "results/xai_gap1_compensation/per_channel.csv",
+      "sha256": "958004627670ee543843770baba4a58b897d994180a46babf33483bca4d1c035",
+      "bytes": 3094207
+    },
+    {
+      "source": "reports/xai_gap1_compensation/high_compensation_adverse_cases.csv",
+      "published": "results/xai_gap1_compensation/high_compensation_adverse_cases.csv",
+      "sha256": "2a1be08505b07df47a5bf57b28ae89b77ad4dee6df010d7eafea9928838ac7ea",
+      "bytes": 4776
+    },
+    {
+      "source": "reports/xai_gap1_compensation/channel_summary.csv",
+      "published": "results/xai_gap1_compensation/channel_summary.csv",
+      "sha256": "022f44f77d44cc1fb3b8a556c28d25a4aa4296e9098717ede997f523a0089fce",
+      "bytes": 774
+    },
+    {
+      "source": "reports/xai_gap1_compensation/descriptive_by_class.csv",
+      "published": "results/xai_gap1_compensation/descriptive_by_class.csv",
+      "sha256": "f09c3972bc889ca9a45c0ea92a72d38a6fc351abeb1e5e24765375ac86af09a1",
+      "bytes": 211
+    },
+    {
+      "source": "reports/xai_gap1_compensation/leave_one_group_out.csv",
+      "published": "results/xai_gap1_compensation/leave_one_group_out.csv",
+      "sha256": "4e6fc7f9b716cf762c7274662416b7057c3b3a443a7abdb18a547cc58fab3b1b",
+      "bytes": 1646
+    },
+    {
+      "source": "reports/xai_gap1_compensation/group_means.csv",
+      "published": "results/xai_gap1_compensation/group_means.csv",
+      "sha256": "d8e6702cadd81bb390ef7340c7ceaeaf24c618b207a7991fa22e227b9b0e1add",
+      "bytes": 1437
+    },
+    {
+      "source": "reports/xai_gap1_compensation/compensation_vs_dice.png",
+      "published": "results/xai_gap1_compensation/compensation_vs_dice.png",
+      "sha256": "a0500235d5fac78cdf9d7131f2568f0a9bcab1966e6c1f42ba6e029f3b112253",
+      "bytes": 116389
+    },
+    {
+      "source": "reports/xai_gap1_compensation/compensation_vs_dice.svg",
+      "published": "results/xai_gap1_compensation/compensation_vs_dice.svg",
+      "sha256": "dec1299819127b89a46ca7fd9a1c529193f87d10fe7ba3289bc90ea8f7e30e6e",
+      "bytes": 107034
+    },
+    {
+      "source": "reports/xai_gap1_compensation/channel_contributions.png",
+      "published": "results/xai_gap1_compensation/channel_contributions.png",
+      "sha256": "354decafe8018c497659cdf2bb10abe2607eb94af83e2b1d4d9caac8cc6a2076",
+      "bytes": 90927
+    },
+    {
+      "source": "reports/xai_gap1_compensation/checks.json",
+      "published": "results/xai_gap1_compensation/checks.json",
+      "sha256": "dfb718982740a7701577efe9a046ed8cacfe6fcc9a26dd81965fbcedda8dd899",
+      "bytes": 425
+    },
+    {
+      "source": "reports/xai_gap1_compensation/activation_checks.csv",
+      "published": "results/xai_gap1_compensation/activation_checks.csv",
+      "sha256": "6a4cf0f564e5244216655eb0789317cdd6224263892e891e8bcd5e5ea46132e2",
+      "bytes": 2298
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "previous_report_files_unchanged": true,
+  "model_state_unchanged": true,
+  "all_45_logits_match_archives": true,
+  "all_90_raw_maps_reconstructed": true,
+  "model_state_sha256": "c5c39c657eaf1460dded566ce5e6eeebab9a86e430689a2da2637add7393c6fc",
+  "max_reconstruction_error": 0.0,
+  "coefficients_verified_against_scipy": true,
+  "intervals_verified_against_saved_draws": true,
+  "new_unit_tests_passed": 4
+}

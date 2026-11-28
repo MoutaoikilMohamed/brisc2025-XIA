@@ -1,0 +1,5 @@
+coefficient,estimate,ci95_low,ci95_high,valid_draws,undefined_draws,n_observations,n_groups,analysis
+Pearson,-0.2378194552327993,-0.5023632798526821,-0.0128171930354114,20000,0,45,33,image_level_cluster_bootstrap
+Spearman,-0.4017227397039651,-0.644675957656689,-0.1254023940158178,20000,0,45,33,image_level_cluster_bootstrap
+Pearson,-0.2594053735998981,-0.5736825284257864,0.019713383222232,20000,0,33,33,equal_weight_group_means
+Spearman,-0.4271370236062439,-0.6670076616501995,-0.0981220848968082,20000,0,33,33,equal_weight_group_means

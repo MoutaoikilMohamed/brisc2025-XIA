@@ -1,0 +1,10 @@
+{
+  "independently_verified_score_rows": 720,
+  "all_summary_means_checked": true,
+  "model_state_sha256": "c5c39c657eaf1460dded566ce5e6eeebab9a86e430689a2da2637add7393c6fc",
+  "validation_lock_unchanged": true,
+  "test_images": 45,
+  "validation_images": 45,
+  "test_pHash_groups": 33,
+  "validation_pHash_groups": 40
+}
